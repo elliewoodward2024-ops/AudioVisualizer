@@ -22,8 +22,7 @@ audio.onplay = () => {
         source.connect(analyser);
         analyser.connect(audioCtx.destination);
         analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.8;
-        
+        analyser.smoothingTimeConstant = 0.8;  
         data = new Uint8Array(analyser.frequencyBinCount);
         draw();
     }
@@ -42,7 +41,6 @@ function draw() {
     gradient.addColorStop(1, "#38bdf8");
 
     ctx.fillStyle = gradient;
-    // ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
     for (let i=0; i< data.length; i++){
         const height = (data[i] / 255) * canvas.height;
         // ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
